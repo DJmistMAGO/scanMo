@@ -1,58 +1,148 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ScanMo
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+### Play. Learn. Compete.
 
-## About Laravel
+ScanMo is a playful, interactive web-based quiz platform designed for elementary-school students aged 6–12.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+It allows teachers to create multiple-choice quizzes, host live classroom competitions, and assign self-paced activities. Students can join using a room code, QR code, or invitation link without creating an account.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Built with Laravel, ScanMo aims to make classroom learning more engaging through interactive quizzes, instant feedback, friendly competition, and real-time leaderboards.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 📌 Project Overview
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Information        | Details                          |
+| ------------------ | -------------------------------- |
+| Project Name       | ScanMo                           |
+| Project Type       | Educational Web Application      |
+| Target Users       | Elementary Students (6–12)       |
+| Primary Users      | Teachers and Students            |
+| Platform           | Web-based, responsive            |
+| Development Status | Planning / Initial Development   |
+| Backend            | Laravel 12                       |
+| Frontend           | Blade, Tailwind CSS 4, Alpine.js |
+| Database           | MySQL                            |
+| Real-time          | Laravel Reverb & Laravel Echo    |
+| Caching / Queues   | Redis                            |
+| Build Tool         | Vite                             |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## ✨ Core Features
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 👩‍🏫 Teacher Features
 
-## Agentic Development
+- Teacher registration and authentication.
+- Teacher dashboard and quiz library.
+- Create, edit, duplicate, and archive quizzes.
+- Create multiple-choice questions with four answer choices.
+- Set correct answers, explanations, points, and timers.
+- Preview quizzes before publishing.
+- Publish versioned quizzes.
+- Generate live quiz rooms.
+- Share room links and QR codes.
+- Monitor participating students.
+- Start, pause, resume, and end quiz sessions.
+- View student performance and quiz reports.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 🧑‍🎓 Student Features
 
-```bash
-composer require laravel/boost --dev
+- Join quizzes using room codes, QR codes, or invitation links.
+- Join without creating an account.
+- Choose a nickname and avatar.
+- Participate in live classroom competitions.
+- Complete self-paced quizzes.
+- Answer questions independently.
+- Receive instant answer feedback.
+- View earned points and leaderboards.
+- See final quiz results.
 
-php artisan boost:install
-```
+### 🏆 Quiz & Gamification Features
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+- Multiple-choice questions.
+- Configurable question timers.
+- Manual and automatic question progression.
+- Correct-answer feedback.
+- Optional answer explanations.
+- Speed-based bonus scoring.
+- Real-time leaderboards.
+- Final rankings and performance summaries.
+- Future support for achievements, badges, and avatar rewards.
 
-## Contributing
+## 🎯 Quiz Modes
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+ScanMo supports two primary quiz experiences.
 
-## Code of Conduct
+### 1. Live Classroom Competition
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Teachers create a room and invite students to join. Once the teacher starts the session, students answer questions independently while the teacher monitors their progress.
 
-## Security Vulnerabilities
+Features:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Room-based participation.
+- Real-time player monitoring.
+- Independent student progression.
+- Live scoring and leaderboards.
+- Teacher-controlled session management.
 
-## License
+### 2. Individual / Self-Paced Quiz
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Teachers publish quizzes that students can complete independently.
+
+Features:
+
+- Shareable quiz links.
+- Individual attempts.
+- Configurable timers.
+- Immediate feedback.
+- Individual results and performance tracking.
+
+## ⚙️ Session Controls
+
+ScanMo uses a hybrid session-control approach.
+
+| Control               | Description                                                        |
+| --------------------- | ------------------------------------------------------------------ |
+| Start                 | Teacher activates the quiz session.                                |
+| Pause                 | Teacher temporarily suspends the session.                          |
+| Resume                | Teacher continues a paused session.                                |
+| End                   | Teacher closes the session.                                        |
+| Manual Progression    | Student moves to the next question after answering.                |
+| Automatic Progression | Questions advance automatically when the configured timer expires. |
+
+The teacher controls the overall session, while students can progress independently.
+
+## 🧮 Scoring System
+
+Default scoring configuration:
+
+| Answer Result    |           Points |
+| ---------------- | ---------------: |
+| Correct Answer   |  500 base points |
+| Incorrect Answer |         0 points |
+| Unanswered       |         0 points |
+| Speed Bonus      | Up to 500 points |
+
+Speed bonus is optional and applies only to correct answers.
+
+Leaderboard ranking:
+
+1. Highest total points.
+2. Highest number of correct answers.
+3. Lowest total response time.
+4. Shared ranking when all ranking criteria are tied.
+
+## 🛠️ Technology Stack
+
+| Technology     | Purpose                           |
+| -------------- | --------------------------------- |
+| Laravel 13+    | Backend framework                 |
+| PHP 8.3+       | Server-side programming           |
+| Blade          | Server-rendered templates         |
+| Tailwind CSS 4 | UI styling                        |
+| Alpine.js      | Lightweight frontend interactions |
+| Vite           | Asset compilation                 |
+| MySQL 8+       | Relational database               |
+| Laravel Reverb | WebSocket server                  |
+| Laravel Echo   | Real-time event listening         |
+| Redis          | Caching and queues                |
+| PHPUnit / Pest | Automated testing                 |
