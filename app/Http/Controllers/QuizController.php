@@ -116,7 +116,10 @@ class QuizController extends Controller
             $copy->questions()->create($question->only([
                 'question',
                 'choices',
+                'answer_type',
                 'correct_answer_index',
+                'correct_answer_indices',
+                'correct_answer_text',
                 'explanation',
                 'points',
                 'timer_seconds',

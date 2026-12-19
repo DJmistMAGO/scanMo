@@ -11,6 +11,8 @@ class ParticipantAnswer extends Model
         'room_participant_id',
         'question_id',
         'selected_answer_index',
+        'selected_answer_indices',
+        'selected_answer_text',
         'is_correct',
         'points',
         'response_time_ms',
@@ -18,7 +20,10 @@ class ParticipantAnswer extends Model
 
     protected function casts(): array
     {
-        return ['is_correct' => 'boolean'];
+        return [
+            'is_correct' => 'boolean',
+            'selected_answer_indices' => 'array',
+        ];
     }
 
     public function participant(): BelongsTo

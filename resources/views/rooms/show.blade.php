@@ -4,7 +4,7 @@
 	<div class="grid-3">
 		<div class="card stat"><span class="muted">Room code</span><strong
 				style="letter-spacing:.12em">{{ $room->code }}</strong></div>
-		<div class="card stat"><span class="muted">Participants</span><strong>{{ $room->participants->count() }}</strong></div>
+		<div class="card stat"><span class="muted">Participants</span><strong id="participantCount">{{ $room->participants->count() }}</strong></div>
 		<div class="card stat"><span class="muted">Status</span><strong style="font-size:22px"><span
 					class="badge badge-{{ $room->status }}">{{ $room->status }}</span></strong></div>
 	</div>
@@ -12,6 +12,15 @@
 	<div class="grid-2" style="margin-top:18px;align-items:start">
 		<div class="card" style="padding:18px">
 			<h2 style="margin-top:0">Session controls</h2>
+			@if ($room->status === 'waiting')
+				<div id="waitingLobby" class="card" style="margin-bottom:14px;padding:14px;background:linear-gradient(135deg,rgba(45,212,191,.10),rgba(99,102,241,.08))">
+					<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+						<strong>Player lobby</strong>
+						<span class="badge badge-waiting">Waiting</span>
+					</div>
+					<div id="lobbyAvatars" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+				</div>
+			@endif
 			<div class="actions">
 				@if ($room->status === 'waiting')
 					<form method="POST" action="{{ route('rooms.control', $room) }}">@csrf<input type="hidden" name="action"
@@ -79,7 +88,7 @@
 			</div>
 		</div>
 
-		<div class="card table-card">
+		<div class="card table-card" id="teacherLeaderboard">
 			<table>
 				<thead>
 					<tr>
@@ -92,7 +101,12 @@
 					@forelse ($room->participants as $index => $participant)
 						<tr>
 							<td>{{ $index + 1 }}</td>
-							<td>{{ $participant->nickname }}</td>
+							<td>
+								@php
+									$avatarMap = ['owl' => '🦉', 'fox' => '🦊', 'panda' => '🐼', 'frog' => '🐸', 'lion' => '🦁', 'rocket' => '🚀', 'cat' => '🐱', 'koala' => '🐨'];
+								@endphp
+								<span style="margin-right:8px">{{ $avatarMap[$participant->avatar] ?? '🦉' }}</span>{{ $participant->nickname }}
+							</td>
 							<td>{{ $participant->score }}</td>
 						</tr>
 					@empty
@@ -104,7 +118,57 @@
 			</table>
 		</div>
 	</div>
+	<style>@keyframes popIn { from { opacity:0; transform:scale(.7) } to { opacity:1; transform:scale(1) } }</style>
 	<script>
+		let lastTeacherState = {
+			status: '{{ $room->status }}',
+			question: {{ $room->current_question }},
+			results: {{ $room->show_results ? 'true' : 'false' }}
+		};
+		const avatarMap = {
+			owl: '🦉', fox: '🦊', panda: '🐼', frog: '🐸',
+			lion: '🦁', rocket: '🚀', cat: '🐱', koala: '🐨'
+		};
+		const escapeHtml = (value) => String(value).replace(/[&<>"']/g, character => ({
+			'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+		})[character]);
+
+		const refreshTeacherLobby = async () => {
+			try {
+				const response = await fetch('{{ route('rooms.state', $room) }}', { headers: { 'Accept': 'application/json' } });
+				if (!response.ok) return;
+				const data = await response.json();
+				if (data.status !== lastTeacherState.status ||
+					data.current_question !== lastTeacherState.question ||
+					data.show_results !== lastTeacherState.results) {
+					window.location.reload();
+					return;
+				}
+				const count = document.getElementById('participantCount');
+				if (count) count.textContent = data.participant_count;
+
+				const lobby = document.getElementById('lobbyAvatars');
+				if (lobby) {
+					lobby.innerHTML = data.participants.length
+						? data.participants.map(participant =>
+							`<span title="${escapeHtml(participant.nickname)}" style="display:grid;width:52px;height:52px;place-items:center;border:1px solid #334155;border-radius:14px;background:#09111e;font-size:27px;animation:popIn .35s ease">${avatarMap[participant.avatar] || '🦉'}</span>`
+						).join('')
+						: '<span class="muted">Students will appear here...</span>';
+				}
+
+				const leaderboardBody = document.querySelector('#teacherLeaderboard tbody');
+				if (leaderboardBody) {
+					leaderboardBody.innerHTML = data.participants.length
+						? data.participants.map((participant, index) =>
+							`<tr><td>${index + 1}</td><td><span style="margin-right:8px">${avatarMap[participant.avatar] || '🦉'}</span>${escapeHtml(participant.nickname)}</td><td>${participant.score}</td></tr>`
+						).join('')
+						: '<tr><td colspan="3" class="muted">Waiting for students to join.</td></tr>';
+				}
+			} catch (_) {}
+		};
+		refreshTeacherLobby();
+		setInterval(refreshTeacherLobby, 2500);
+
 		document.getElementById('copyJoinLink')?.addEventListener('click', async function () {
 			const button = this;
 			try {

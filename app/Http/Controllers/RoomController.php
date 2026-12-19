@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Quiz;
 use App\Models\QuizRoom;
+use App\Models\RoomParticipant;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\SvgWriter;
 use Illuminate\Http\RedirectResponse;
@@ -60,6 +61,26 @@ class RoomController extends Controller
             'joinUrl' => $joinUrl,
             'qrDataUri' => $qrDataUri,
             'currentQuestion' => $currentQuestion,
+        ]);
+    }
+
+    public function state(QuizRoom $room): \Illuminate\Http\JsonResponse
+    {
+        abort_unless($room->teacher_id === auth()->id(), 403);
+
+        $participants = $room->participants()->get()->map(fn (RoomParticipant $participant) => [
+            'id' => $participant->id,
+            'nickname' => $participant->nickname,
+            'avatar' => $participant->avatar,
+            'score' => $participant->score,
+        ]);
+
+        return response()->json([
+            'status' => $room->status,
+            'current_question' => $room->current_question,
+            'show_results' => $room->show_results,
+            'participant_count' => $participants->count(),
+            'participants' => $participants,
         ]);
     }
 

@@ -25,6 +25,8 @@ Route::get('/join', [StudentController::class, 'joinForm'])->name('join');
 Route::post('/join', [StudentController::class, 'join']);
 Route::get('/play/{room}', [StudentController::class, 'play'])->name('play.show');
 Route::post('/play/{room}/answer', [StudentController::class, 'answer'])->name('play.answer');
+Route::get('/play/{room}/state', [StudentController::class, 'state'])->name('play.state');
+Route::post('/play/{room}/exit', [StudentController::class, 'exit'])->name('play.exit');
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -46,5 +48,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/quizzes/{quiz}/room/create', [RoomController::class, 'create'])->name('rooms.create');
     Route::post('/quizzes/{quiz}/room', [RoomController::class, 'store'])->name('rooms.store');
     Route::get('/rooms/{room}', [RoomController::class, 'show'])->name('rooms.show');
+    Route::get('/rooms/{room}/state', [RoomController::class, 'state'])->name('rooms.state');
     Route::post('/rooms/{room}/control', [RoomController::class, 'control'])->name('rooms.control');
 });

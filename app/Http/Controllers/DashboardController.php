@@ -15,7 +15,7 @@ class DashboardController extends Controller
             ->latest()
             ->get();
 
-        $rooms = QuizRoom::with('quiz')
+        $rooms = QuizRoom::with('quiz')->withCount('participants')
             ->where('teacher_id', auth()->id())
             ->latest()
             ->take(6)

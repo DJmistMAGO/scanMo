@@ -12,7 +12,10 @@ class Question extends Model
         'quiz_id',
         'question',
         'choices',
+        'answer_type',
         'correct_answer_index',
+        'correct_answer_indices',
+        'correct_answer_text',
         'explanation',
         'points',
         'timer_seconds',
@@ -24,6 +27,7 @@ class Question extends Model
         return [
             'choices' => 'array',
             'correct_answer_index' => 'integer',
+            'correct_answer_indices' => 'array',
         ];
     }
 
