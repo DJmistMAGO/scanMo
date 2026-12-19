@@ -75,10 +75,13 @@
 				<div style="border-top:1px solid #1e293b;padding:14px 0">
 					<div style="display:flex;justify-content:space-between;gap:12px">
 						<strong>{{ $index + 1 }}. {{ $question->question }}</strong>
-						<form method="POST" action="{{ route('questions.destroy', $question) }}">
-							@csrf @method('DELETE')
-							<button class="button button-danger" type="submit">Delete</button>
-						</form>
+						<div class="actions">
+							<button class="button button-secondary" type="button" onclick="toggleQuestionEditor({{ $question->id }})">Edit</button>
+							<form method="POST" action="{{ route('questions.destroy', $question) }}">
+								@csrf @method('DELETE')
+								<button class="button button-danger" type="submit">Delete</button>
+							</form>
+						</div>
 					</div>
 					<div class="grid-2" style="margin-top:10px;font-size:13px">
 						@foreach ($question->choices as $choiceIndex => $choice)
@@ -89,6 +92,49 @@
 					</div>
 					<div class="muted" style="margin-top:8px;font-size:12px">{{ $question->timer_seconds }} seconds ·
 						{{ $question->points }} base points</div>
+					<form id="question-editor-{{ $question->id }}" method="POST"
+						action="{{ route('questions.update', $question) }}" style="display:none;margin-top:14px">
+						@csrf @method('PUT')
+						<div class="field">
+							<label for="question-edit-{{ $question->id }}">Question</label>
+							<input id="question-edit-{{ $question->id }}" name="question" value="{{ $question->question }}" required>
+						</div>
+						@foreach ($question->choices as $choiceIndex => $choice)
+							<div class="field">
+								<label for="choice-edit-{{ $question->id }}-{{ $choiceIndex }}">Answer choice {{ $choiceIndex + 1 }}</label>
+								<input id="choice-edit-{{ $question->id }}-{{ $choiceIndex }}" name="choices[]"
+									value="{{ $choice }}" required>
+							</div>
+						@endforeach
+						<div class="grid-2">
+							<div class="field">
+								<label for="correct-edit-{{ $question->id }}">Correct choice</label>
+								<select id="correct-edit-{{ $question->id }}" name="correct_answer_index">
+									@for ($choiceIndex = 0; $choiceIndex < 4; $choiceIndex++)
+										<option value="{{ $choiceIndex }}" @selected($choiceIndex === $question->correct_answer_index)>Choice {{ $choiceIndex + 1 }}</option>
+									@endfor
+								</select>
+							</div>
+							<div class="field">
+								<label for="timer-edit-{{ $question->id }}">Timer (seconds)</label>
+								<input id="timer-edit-{{ $question->id }}" name="timer_seconds" type="number" min="5" max="300"
+									value="{{ $question->timer_seconds }}" required>
+							</div>
+						</div>
+						<div class="grid-2">
+							<div class="field">
+								<label for="points-edit-{{ $question->id }}">Base points</label>
+								<input id="points-edit-{{ $question->id }}" name="points" type="number" min="0" max="1000"
+									value="{{ $question->points }}" required>
+							</div>
+							<div class="field">
+								<label for="explanation-edit-{{ $question->id }}">Answer explanation</label>
+								<input id="explanation-edit-{{ $question->id }}" name="explanation"
+									value="{{ $question->explanation }}">
+							</div>
+						</div>
+						<button class="button button-primary" type="submit">Save question</button>
+					</form>
 				</div>
 			@empty
 				<p class="muted">No questions yet. Add the first question using the form.</p>
@@ -108,4 +154,10 @@
 			</div>
 		</div>
 	</div>
+	<script>
+		function toggleQuestionEditor(questionId) {
+			const editor = document.getElementById(`question-editor-${questionId}`);
+			editor.style.display = editor.style.display === 'none' ? 'block' : 'none';
+		}
+	</script>
 @endsection

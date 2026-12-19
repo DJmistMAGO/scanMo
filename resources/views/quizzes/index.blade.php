@@ -29,6 +29,10 @@
 						<td>
 							<div class="actions">
 								<a class="button button-secondary" href="{{ route('quizzes.edit', $quiz) }}">Edit</a>
+								<form method="POST" action="{{ route('quizzes.duplicate', $quiz) }}" style="display:inline">
+									@csrf
+									<button class="button button-secondary" type="submit">Duplicate</button>
+								</form>
 								@if ($quiz->status === 'published')
 									<a class="button button-primary" href="{{ route('rooms.create', $quiz) }}">Host</a>
 								@endif

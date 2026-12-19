@@ -40,6 +40,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/quizzes/{quiz}/duplicate', [QuizController::class, 'duplicate'])->name('quizzes.duplicate');
 
     Route::post('/quizzes/{quiz}/questions', [QuestionController::class, 'store'])->name('questions.store');
+    Route::put('/questions/{question}', [QuestionController::class, 'update'])->name('questions.update');
     Route::delete('/questions/{question}', [QuestionController::class, 'destroy'])->name('questions.destroy');
 
     Route::get('/quizzes/{quiz}/room/create', [RoomController::class, 'create'])->name('rooms.create');

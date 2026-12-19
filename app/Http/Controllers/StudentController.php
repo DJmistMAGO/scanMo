@@ -11,9 +11,11 @@ use Illuminate\View\View;
 
 class StudentController extends Controller
 {
-    public function joinForm(): View
+    public function joinForm(Request $request): View
     {
-        return view('student.join');
+        return view('student.join', [
+            'code' => strtoupper((string) $request->query('code', '')),
+        ]);
     }
 
     public function join(Request $request): RedirectResponse
@@ -68,6 +70,14 @@ class StudentController extends Controller
         $question = $room->quiz->questions()
             ->whereKey($data['question_id'])
             ->firstOrFail();
+
+        $elapsedSeconds = $room->question_started_at
+            ? max(0, now()->getTimestamp() - $room->question_started_at->getTimestamp())
+            : 0;
+
+        if ($elapsedSeconds >= $question->timer_seconds) {
+            return redirect()->route('play.show', $room);
+        }
 
         if (ParticipantAnswer::where('room_participant_id', $participant->id)
             ->where('question_id', $question->id)

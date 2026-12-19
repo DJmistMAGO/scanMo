@@ -14,6 +14,9 @@ class QuizRoom extends Model
         'code',
         'status',
         'current_question',
+        'auto_advance',
+        'show_results',
+        'question_started_at',
         'started_at',
         'ended_at',
     ];
@@ -21,6 +24,9 @@ class QuizRoom extends Model
     protected function casts(): array
     {
         return [
+            'auto_advance' => 'boolean',
+            'show_results' => 'boolean',
+            'question_started_at' => 'datetime',
             'started_at' => 'datetime',
             'ended_at' => 'datetime',
         ];

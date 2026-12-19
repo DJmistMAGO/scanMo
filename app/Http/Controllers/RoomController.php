@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Quiz;
 use App\Models\QuizRoom;
+use Endroid\QrCode\QrCode;
+use Endroid\QrCode\Writer\SvgWriter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -41,8 +43,23 @@ class RoomController extends Controller
     {
         abort_unless($room->teacher_id === auth()->id(), 403);
 
+        $joinUrl = route('join', ['code' => $room->code]);
+        $qrCode = new QrCode(
+            data: $joinUrl,
+            size: 260,
+            margin: 12,
+        );
+        $qrDataUri = (new SvgWriter())->write($qrCode)->getDataUri();
+        $currentQuestion = $room->quiz->questions()
+            ->orderBy('position')
+            ->skip($room->current_question)
+            ->first();
+
         return view('rooms.show', [
             'room' => $room->load(['quiz.questions', 'participants']),
+            'joinUrl' => $joinUrl,
+            'qrDataUri' => $qrDataUri,
+            'currentQuestion' => $currentQuestion,
         ]);
     }
 
@@ -51,13 +68,16 @@ class RoomController extends Controller
         abort_unless($room->teacher_id === auth()->id(), 403);
 
         $action = $request->validate([
-            'action' => ['required', 'in:start,pause,resume,end,next'],
+            'action' => ['required', 'in:start,pause,resume,end,reveal,next,settings'],
+            'auto_advance' => ['nullable', 'boolean'],
         ])['action'];
 
         match ($action) {
             'start' => tap($room)->update([
                 'status' => 'live',
                 'started_at' => now(),
+                'question_started_at' => now(),
+                'show_results' => false,
             ]),
             'pause' => tap($room)->update(['status' => 'paused']),
             'resume' => tap($room)->update(['status' => 'live']),
@@ -65,7 +85,15 @@ class RoomController extends Controller
                 'status' => 'ended',
                 'ended_at' => now(),
             ]),
-            'next' => tap($room)->increment('current_question'),
+            'reveal' => tap($room)->update(['show_results' => true]),
+            'next' => tap($room)->update([
+                'current_question' => $room->current_question + 1,
+                'question_started_at' => now(),
+                'show_results' => false,
+            ]),
+            'settings' => tap($room)->update([
+                'auto_advance' => (bool) $request->boolean('auto_advance'),
+            ]),
         };
 
         return back();
