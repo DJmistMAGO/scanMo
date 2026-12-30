@@ -19,6 +19,7 @@ class QuizRoom extends Model
         'question_started_at',
         'started_at',
         'ended_at',
+        'hidden_at',
     ];
 
     protected function casts(): array
@@ -29,6 +30,7 @@ class QuizRoom extends Model
             'question_started_at' => 'datetime',
             'started_at' => 'datetime',
             'ended_at' => 'datetime',
+            'hidden_at' => 'datetime',
         ];
     }
 

@@ -44,10 +44,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/quizzes/{quiz}/questions', [QuestionController::class, 'store'])->name('questions.store');
     Route::put('/questions/{question}', [QuestionController::class, 'update'])->name('questions.update');
     Route::delete('/questions/{question}', [QuestionController::class, 'destroy'])->name('questions.destroy');
+    Route::post('/questions/{question}/duplicate', [QuestionController::class, 'duplicate'])->name('questions.duplicate');
 
     Route::get('/quizzes/{quiz}/room/create', [RoomController::class, 'create'])->name('rooms.create');
     Route::post('/quizzes/{quiz}/room', [RoomController::class, 'store'])->name('rooms.store');
     Route::get('/rooms/{room}', [RoomController::class, 'show'])->name('rooms.show');
     Route::get('/rooms/{room}/state', [RoomController::class, 'state'])->name('rooms.state');
     Route::post('/rooms/{room}/control', [RoomController::class, 'control'])->name('rooms.control');
+    Route::post('/rooms/{room}/hide', [RoomController::class, 'hide'])->name('rooms.hide');
+    Route::post('/rooms/{room}/restore', [RoomController::class, 'restore'])->name('rooms.restore');
+    Route::delete('/rooms/{room}', [RoomController::class, 'destroy'])->name('rooms.destroy');
 });

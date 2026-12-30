@@ -42,6 +42,32 @@ class QuestionController extends Controller
         return back()->with('success', 'Question deleted.');
     }
 
+    public function duplicate(Question $question): RedirectResponse
+    {
+        abort_unless($question->quiz->teacher_id === auth()->id(), 403);
+
+        $question->quiz->questions()
+            ->where('position', '>', $question->position)
+            ->increment('position');
+
+        $question->quiz->questions()->create([
+            ...$question->only([
+                'question',
+                'choices',
+                'answer_type',
+                'correct_answer_index',
+                'correct_answer_indices',
+                'correct_answer_text',
+                'explanation',
+                'points',
+                'timer_seconds',
+            ]),
+            'position' => $question->position + 1,
+        ]);
+
+        return back()->with('success', 'Question duplicated.');
+    }
+
     private function validateAnswer(Request $request, string $answerType): array
     {
         $rules = [

@@ -7,3 +7,268 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+:root {
+    --kid-primary: #6c63ff;
+    --kid-primary-dark: #5548d9;
+    --kid-sky: #5bc0eb;
+    --kid-mint: #42d6a4;
+    --kid-yellow: #ffcf5c;
+    --kid-coral: #ff7b72;
+    --kid-ink: #24314a;
+    --kid-muted: #697895;
+    --kid-border: #dce7f4;
+    --kid-surface: #ffffff;
+    --kid-background: #f3f8ff;
+}
+
+html,
+body {
+    background: var(--kid-background) !important;
+    color: var(--kid-ink) !important;
+    font-family: "Trebuchet MS", "Segoe UI", ui-sans-serif, system-ui, sans-serif !important;
+}
+
+body {
+    background-image:
+        radial-gradient(circle at 8% 12%, rgba(91, 192, 235, .14) 0 80px, transparent 81px),
+        radial-gradient(circle at 92% 8%, rgba(255, 207, 92, .18) 0 100px, transparent 101px),
+        linear-gradient(rgba(108, 99, 255, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108, 99, 255, .025) 1px, transparent 1px) !important;
+    background-size: auto, auto, 28px 28px, 28px 28px !important;
+}
+
+.app-shell,
+.welcome-page,
+.auth-page {
+    background: var(--kid-background) !important;
+    color: var(--kid-ink) !important;
+}
+
+.welcome-page,
+.auth-page {
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(91, 192, 235, .18), transparent 24%),
+        radial-gradient(circle at 88% 16%, rgba(255, 207, 92, .20), transparent 22%),
+        linear-gradient(rgba(108, 99, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108, 99, 255, .035) 1px, transparent 1px) !important;
+    background-size: auto, auto, 32px 32px, 32px 32px !important;
+}
+
+.sidebar,
+.topbar,
+.card,
+.auth-card,
+.scanner-card,
+.student-play-card {
+    background: rgba(255, 255, 255, .96) !important;
+    border-color: var(--kid-border) !important;
+    color: var(--kid-ink) !important;
+    box-shadow: 0 14px 34px rgba(78, 103, 145, .10) !important;
+}
+
+.sidebar {
+    border-right: 1px solid var(--kid-border) !important;
+}
+
+.topbar {
+    border-bottom: 1px solid var(--kid-border) !important;
+}
+
+.brand-mark,
+.brand .brand-mark {
+    background: linear-gradient(135deg, var(--kid-primary), #8e86ff) !important;
+    color: #fff !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 18px rgba(108, 99, 255, .24) !important;
+}
+
+.brand-accent {
+    color: var(--kid-primary) !important;
+}
+
+.nav a {
+    color: var(--kid-muted) !important;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #eceaff !important;
+    color: var(--kid-primary-dark) !important;
+}
+
+.content h1,
+.content h2,
+.hero-copy h1,
+.auth-card h1,
+.topbar h1,
+.student-play-card h1,
+.student-play-card h2 {
+    color: var(--kid-ink) !important;
+}
+
+.muted,
+.scanner-label,
+.lead,
+.stats dd,
+.footer,
+.field label,
+.avatar-picker legend {
+    color: var(--kid-muted) !important;
+}
+
+.button,
+.upload-button {
+    border-radius: 14px !important;
+    font-weight: 850 !important;
+}
+
+.button-primary {
+    background: linear-gradient(135deg, var(--kid-primary), #8177ff) !important;
+    color: #fff !important;
+    border: 0 !important;
+    box-shadow: 0 9px 20px rgba(108, 99, 255, .20) !important;
+}
+
+.button-primary:hover {
+    background: linear-gradient(135deg, var(--kid-primary-dark), var(--kid-primary)) !important;
+    transform: translateY(-2px);
+}
+
+.button-secondary,
+.button-ghost {
+    border: 1px solid var(--kid-border) !important;
+    background: #fff !important;
+    color: var(--kid-primary-dark) !important;
+}
+
+.button-danger {
+    border-color: #ffd3d0 !important;
+    background: #fff7f6 !important;
+    color: #d94d45 !important;
+}
+
+.field input,
+.field textarea,
+.field select,
+.avatar-emoji {
+    background: #fbfdff !important;
+    border: 2px solid var(--kid-border) !important;
+    color: var(--kid-ink) !important;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-color: var(--kid-primary) !important;
+    outline: 4px solid rgba(108, 99, 255, .12) !important;
+}
+
+.avatar-option input:checked+.avatar-emoji {
+    border-color: var(--kid-primary) !important;
+    background: #eceaff !important;
+    box-shadow: 0 10px 24px rgba(108, 99, 255, .18) !important;
+}
+
+.badge {
+    background: #edf3fa !important;
+    color: var(--kid-muted) !important;
+}
+
+.badge-published,
+.badge-live {
+    background: #dcf8ed !important;
+    color: #238568 !important;
+}
+
+.badge-draft,
+.badge-waiting {
+    background: #fff3cf !important;
+    color: #9a7115 !important;
+}
+
+th,
+td {
+    border-bottom-color: var(--kid-border) !important;
+}
+
+th {
+    color: var(--kid-muted) !important;
+}
+
+.alert {
+    border-color: #bcead7 !important;
+    background: #edfcf6 !important;
+    color: #238568 !important;
+}
+
+.error-box {
+    border-color: #ffd3d0 !important;
+    background: #fff6f5 !important;
+    color: #b9433d !important;
+}
+
+.eyebrow {
+    border-color: #d8d4ff !important;
+    background: #eceaff !important;
+    color: var(--kid-primary) !important;
+}
+
+.eyebrow-dot,
+.active-dot {
+    background: var(--kid-primary) !important;
+}
+
+.active {
+    border-color: #bcead7 !important;
+    background: #edfcf6 !important;
+    color: #238568 !important;
+}
+
+.hero-copy h1 span,
+.brand-accent,
+.stats dt,
+.scanner-status {
+    color: var(--kid-primary) !important;
+}
+
+.scan-area {
+    background: #eff5ff !important;
+    border-color: var(--kid-border) !important;
+}
+
+.corner {
+    border-color: var(--kid-primary) !important;
+}
+
+.scan-line {
+    background: var(--kid-primary) !important;
+}
+
+.qr-icon {
+    color: #b8c4d8 !important;
+}
+
+.upload-button,
+.student-play-card #studentScoreCard {
+    border-color: var(--kid-border) !important;
+    background: #f8fbff !important;
+    color: var(--kid-ink) !important;
+}
+
+.stat strong,
+#questionTimer {
+    color: var(--kid-primary) !important;
+}
+
+#questionTimer {
+    border-color: var(--kid-yellow) !important;
+    background: #fffdf7 !important;
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        border-bottom: 1px solid var(--kid-border) !important;
+    }
+}

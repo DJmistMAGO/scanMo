@@ -84,6 +84,33 @@ class RoomController extends Controller
         ]);
     }
 
+    public function hide(QuizRoom $room): RedirectResponse
+    {
+        abort_unless($room->teacher_id === auth()->id(), 403);
+
+        $room->update(['hidden_at' => now()]);
+
+        return back()->with('success', 'Room hidden from the dashboard.');
+    }
+
+    public function restore(QuizRoom $room): RedirectResponse
+    {
+        abort_unless($room->teacher_id === auth()->id(), 403);
+
+        $room->update(['hidden_at' => null]);
+
+        return back()->with('success', 'Room restored to the dashboard.');
+    }
+
+    public function destroy(QuizRoom $room): RedirectResponse
+    {
+        abort_unless($room->teacher_id === auth()->id(), 403);
+
+        $room->delete();
+
+        return redirect()->route('dashboard')->with('success', 'Room deleted permanently.');
+    }
+
     public function control(Request $request, QuizRoom $room): RedirectResponse
     {
         abort_unless($room->teacher_id === auth()->id(), 403);

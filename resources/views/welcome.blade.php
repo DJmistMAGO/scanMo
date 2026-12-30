@@ -4,7 +4,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#020617">
+	<meta name="theme-color" content="#f3f8ff">
 	<title>{{ config('app.name', 'ScanMo') }}</title>
 
 	@if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))

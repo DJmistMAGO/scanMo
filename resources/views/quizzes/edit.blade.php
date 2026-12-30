@@ -94,6 +94,10 @@
 						<strong>{{ $index + 1 }}. {{ $question->question }}</strong>
 						<div class="actions">
 							<button class="button button-secondary" type="button" onclick="toggleQuestionEditor({{ $question->id }})">Edit</button>
+							<form method="POST" action="{{ route('questions.duplicate', $question) }}">
+								@csrf
+								<button class="button button-secondary" type="submit">Duplicate</button>
+							</form>
 							<form method="POST" action="{{ route('questions.destroy', $question) }}">
 								@csrf @method('DELETE')
 								<button class="button button-danger" type="submit">Delete</button>
@@ -179,8 +183,6 @@
 			@endforelse
 
 			<div class="actions" style="margin-top:16px;border-top:1px solid #1e293b;padding-top:16px">
-				<form method="POST" action="{{ route('quizzes.duplicate', $quiz) }}">@csrf<button class="button button-secondary"
-						type="submit">Duplicate</button></form>
 				@if ($quiz->status !== 'archived')
 					<form method="POST" action="{{ route('quizzes.archive', $quiz) }}">@csrf<button class="button button-secondary"
 							type="submit">Archive</button></form>
